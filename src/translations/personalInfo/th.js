@@ -6,6 +6,8 @@ const personalInfo = {
     location: 'นนทบุรี, ประเทศไทย',
     email: 'www.fangda@gmail.com',
     phone: '0966908916',
+    line: 'https://line.me/ti/p/34Cnb0qJsj',
+    lineId: 'masterj-xman',
     linkedin: 'linkedin.com/in/jakkrich-suwannarak-116166280',
     website: 'www.iotstart.me',
     summary: `สวัสดีครับ ผม "แบท" (จักรกฤช สุวรรณรักษ์) นักพัฒนาซอฟต์แวร์แบบ Full Stack ที่มีประสบการณ์มากกว่า 7 ปีในการพัฒนาด้วย Node.js, React.js และสถาปัตยกรรมไมโครเซอร์วิสบนคลาวด์แพลตฟอร์ม ผมได้พัฒนาและดูแลเว็บแอปพลิเคชันให้กับบริษัท GPS บริษัทสตาร์ทอัพด้าน IoT และหน่วยงานภาครัฐ (รวมถึงโครงการ Smart City และ AI Chatbots)`,

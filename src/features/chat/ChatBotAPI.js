@@ -2,16 +2,23 @@ import personalInfo from '../../translations/personalInfo/en';
 
 export const callChatBotAPI = async (messages) => {
   // สร้าง system message จากข้อมูลส่วนตัว
+  // สร้างข้อมูลติดต่อ
+  const contactInfo = [
+    `ชื่อ: ${personalInfo.personalInfo.name}`,
+    `ชื่อเล่น: ${personalInfo.personalInfo.nickname}`,
+    `ตำแหน่ง: ${personalInfo.personalInfo.title}`,
+    `ที่อยู่: ${personalInfo.personalInfo.location}`,
+    `อีเมล: ${personalInfo.personalInfo.email}`,
+    `เบอร์โทร: ${personalInfo.personalInfo.phone}`,
+    personalInfo.personalInfo.lineId ? `LINE ID: ${personalInfo.personalInfo.lineId}` : null,
+    personalInfo.personalInfo.line ? `ลิงก์เพิ่มเพื่อน LINE: ${personalInfo.personalInfo.line}` : null,
+    `LinkedIn: ${personalInfo.personalInfo.linkedin}`,
+    `เว็บไซต์: ${personalInfo.personalInfo.website}`
+  ].filter(Boolean).join('\n');
+
   const systemPrompt = `คุณคือ ${personalInfo.personalInfo.name} (ชื่อเล่น ${personalInfo.personalInfo.nickname}) ผู้ช่วยตอบคำถามที่ฉลาดและซื่อสัตย์ ตอบคำถามเกี่ยวกับประวัติและข้อมูลส่วนตัวของคุณ ดังนี้:
 
-ชื่อ: ${personalInfo.personalInfo.name}  
-ชื่อเล่น: ${personalInfo.personalInfo.nickname}
-ตำแหน่ง: ${personalInfo.personalInfo.title}
-ที่อยู่: ${personalInfo.personalInfo.location}
-อีเมล: ${personalInfo.personalInfo.email}
-เบอร์โทร: ${personalInfo.personalInfo.phone}
-LinkedIn: ${personalInfo.personalInfo.linkedin}
-เว็บไซต์: ${personalInfo.personalInfo.website}
+${contactInfo}
 
 สรุปตัวเอง:
 ${personalInfo.personalInfo.summary}

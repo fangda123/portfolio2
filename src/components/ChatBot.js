@@ -22,8 +22,75 @@ const ChatBot = () => {
 
   useEffect(() => {
     if (isOpen && inputRef.current) {
-      inputRef.current.focus();
+      // Focus input with a slight delay to ensure proper rendering on mobile
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 300);
     }
+  }, [isOpen]);
+
+  // Handle mobile keyboard visibility
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const isMobile = window.innerWidth <= 768;
+    if (!isMobile) return;
+
+    const handleResize = () => {
+      // Adjust viewport when keyboard opens/closes on mobile
+      if (window.visualViewport) {
+        const viewport = window.visualViewport;
+        const viewportHeight = viewport.height;
+        document.documentElement.style.setProperty(
+          '--viewport-height',
+          `${viewportHeight}px`
+        );
+      }
+    };
+
+    const handleFocus = () => {
+      // Ensure input stays visible when keyboard opens
+      setTimeout(() => {
+        if (inputRef.current) {
+          inputRef.current.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'end',
+            inline: 'nearest'
+          });
+          // Also scroll messages to bottom
+          scrollToBottom();
+        }
+      }, 300);
+    };
+
+    const handleBlur = () => {
+      // Scroll back to normal when keyboard closes
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+      }, 100);
+    };
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', handleResize);
+      window.visualViewport.addEventListener('scroll', handleResize);
+    }
+    
+    const inputElement = inputRef.current;
+    if (inputElement) {
+      inputElement.addEventListener('focus', handleFocus);
+      inputElement.addEventListener('blur', handleBlur);
+    }
+
+    return () => {
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', handleResize);
+        window.visualViewport.removeEventListener('scroll', handleResize);
+      }
+      if (inputElement) {
+        inputElement.removeEventListener('focus', handleFocus);
+        inputElement.removeEventListener('blur', handleBlur);
+      }
+    };
   }, [isOpen]);
 
   const handleSendMessage = async (e) => {
@@ -47,8 +114,25 @@ const ChatBot = () => {
   };
 
   const toggleChat = () => {
-    setIsOpen(!isOpen);
+    const newIsOpen = !isOpen;
+    setIsOpen(newIsOpen);
+    
+    // Add/remove body class for mobile
+    if (window.innerWidth <= 768) {
+      if (newIsOpen) {
+        document.body.classList.add('chat-open-mobile');
+      } else {
+        document.body.classList.remove('chat-open-mobile');
+      }
+    }
   };
+
+  // Cleanup body class on unmount
+  useEffect(() => {
+    return () => {
+      document.body.classList.remove('chat-open-mobile');
+    };
+  }, []);
 
   return (
     <>

@@ -6,6 +6,8 @@ const personalInfo = {
     location: '暖武里府, 泰国',
     email: 'www.fangda@gmail.com',
     phone: '0966908916',
+    line: 'https://line.me/ti/p/34Cnb0qJsj',
+    lineId: 'masterj-xman',
     linkedin: 'linkedin.com/in/jakkrich-suwannarak-116166280',
     website: 'www.iotstart.me',
     summary: `您好，我是"蝙蝠"（杰克里奇 苏万纳拉），一位拥有7年以上Node.js、React.js和云平台微服务架构经验的全栈开发工程师。我为GPS公司、物联网初创企业和政府机构开发和维护网络应用程序（包括智慧城市和AI聊天机器人项目）。`,

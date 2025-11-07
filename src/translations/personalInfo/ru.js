@@ -6,6 +6,8 @@ const personalInfo = {
     location: 'Нонтхабури, Таиланд',
     email: 'www.fangda@gmail.com',
     phone: '0966908916',
+    line: 'https://line.me/ti/p/34Cnb0qJsj',
+    lineId: 'masterj-xman',
     linkedin: 'linkedin.com/in/jakkrich-suwannarak-116166280',
     website: 'www.iotstart.me',
     summary: `Здравствуйте, я "Бэт" (Джакрич Суваннарак), Full Stack разработчик с более чем 7-летним опытом работы с Node.js, React.js и микросервисной архитектурой на облачных платформах. Я разрабатывал и поддерживал веб-приложения для GPS-компаний, IoT-стартапов и государственных учреждений (включая проекты "Умный город" и AI-чатботы).`,

@@ -6,6 +6,8 @@ const personalInfo = {
     location: 'نونثابوري، تايلاند',
     email: 'www.fangda@gmail.com',
     phone: '0966908916',
+    line: 'https://line.me/ti/p/34Cnb0qJsj',
+    lineId: 'masterj-xman',
     linkedin: 'linkedin.com/in/jakkrich-suwannarak-116166280',
     website: 'www.iotstart.me',
     summary: `مرحباً، أنا "بات" (جاكريتش سوواناراك)، مطور Full Stack لديه خبرة تزيد عن 7 سنوات في Node.js وReact.js وهندسة الخدمات المصغرة على المنصات السحابية. قمت بتطوير وصيانة تطبيقات الويب لشركات GPS والشركات الناشئة في مجال إنترنت الأشياء والوكالات الحكومية (بما في ذلك مشاريع المدينة الذكية وروبوتات المحادثة الذكية).`,

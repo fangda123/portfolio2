@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
-import { FaLinkedin, FaEnvelope, FaPhone, FaGlobe } from 'react-icons/fa';
+import { FaLinkedin, FaEnvelope, FaPhone, FaGlobe, FaLine } from 'react-icons/fa';
 
 const Hero = () => {
   const { t } = useLanguage();
@@ -122,6 +122,12 @@ const Hero = () => {
               <FaPhone />
               <span>{info.phone}</span>
             </a>
+            {info.line && (
+              <a href={info.line} target="_blank" rel="noopener noreferrer" className="contact-link" title={info.lineId ? `LINE ID: ${info.lineId}` : "LINE"}>
+                <FaLine />
+                <span>LINE{info.lineId ? ` (${info.lineId})` : ''}</span>
+              </a>
+            )}
             <a href={`https://${info.linkedin}`} target="_blank" rel="noopener noreferrer" className="contact-link" title="LinkedIn">
               <FaLinkedin />
               <span>LinkedIn</span>

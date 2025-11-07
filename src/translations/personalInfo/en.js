@@ -6,6 +6,8 @@ const personalInfo = {
     location: 'Nonthaburi, Thailand',
     email: 'www.fangda@gmail.com',
     phone: '0966908916',
+    line: 'https://line.me/ti/p/34Cnb0qJsj',
+    lineId: 'masterj-xman',
     linkedin: 'linkedin.com/in/jakkrich-suwannarak-116166280',
     website: 'www.iotstart.me',
     summary: `Hello, I'm "Bat" (Jakkrich Suwannarak), a Full Stack Developer with 7+ years of experience in Node.js, React.js, and Microservices architecture on cloud platforms. I have built and maintained web applications for GPS companies, IoT startups, and government agencies (including projects like Smart City and AI Chatbots).`,
